@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Ye</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #fdf2f4;
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 20;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            color: #d4839b;
+            margin-bottom: 40px;
+            line-height: 1.4;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 14px 40px;
+            font-size: 1.2rem;
+            font-family: 'Georgia', serif;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: bold;
+        }
+
+        .btn-yes {
+            background: #d4839b;
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(212, 131, 155, 0.35);
+        }
+
+        .btn-yes {
+            transition: transform 0.3s ease, box-shadow 0.2s;
+        }
+
+        .btn-yes:hover {
+            box-shadow: 0 6px 24px rgba(212, 131, 155, 0.45);
+        }
+
+        .btn-no {
+            background: #fce8ec;
+            color: #c4a0ab;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .btn-no:hover {
+            transform: scale(1.05);
+        }
+
+        /* Success state */
+        .success-message {
+            display: none;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-message h1 {
+            color: #d4839b;
+            font-size: 4rem;
+        }
+
+        .success-message p {
+            color: #c9a0ad;
+            font-size: 1.6rem;
+            margin-top: 12px;
+        }
+
+        /* Cute character */
+        .character {
+            position: fixed;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        .character svg {
+            width: 200px;
+            height: 250px;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.1));
+            transition: transform 0.3s ease;
+        }
+
+        .cheek {
+            transition: opacity 0.3s;
+        }
+
+        .character.dancing svg {
+            animation: dance 0.6s ease-in-out infinite;
+        }
+
+        @keyframes dance {
+            0%, 100% { transform: scale(1.4) rotate(0deg) translateY(0); }
+            25% { transform: scale(1.4) rotate(-8deg) translateY(-8px); }
+            50% { transform: scale(1.4) rotate(0deg) translateY(0); }
+            75% { transform: scale(1.4) rotate(8deg) translateY(-8px); }
+        }
+
+        .love-burst {
+            position: fixed;
+            font-size: 28px;
+            pointer-events: none;
+            z-index: 999;
+            opacity: 1;
+            transition: all 1.4s ease-out;
+        }
+
+        .love-burst.fly {
+            opacity: 0;
+            transform: scale(1.5);
+        }
+    </style>
+</head>
+<body>
+    <!-- Asking state -->
+    <div class="container" id="askContainer">
+        <h1>Will you be my<br>Valentine?</h1>
+        <div class="buttons">
+            <button class="btn btn-yes" id="btnYes">Yes</button>
+            <button class="btn btn-no" id="btnNo">No</button>
+        </div>
+    </div>
+
+    <!-- Success state -->
+    <div class="success-message" id="successContainer">
+        <h1>Yay!!</h1>
+        <p>I knew you'd say yes!</p>
+    </div>
+
+    <!-- Cute character -->
+    <div class="character" id="character">
+        <svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+            <!-- Tail -->
+            <path d="M 93,118 Q 112,108 115,95 Q 117,82 108,78" fill="none" stroke="#d4a0b0" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- Body -->
+            <ellipse cx="60" cy="118" rx="32" ry="22" fill="#fce4ec" stroke="#d4a0b0" stroke-width="2"/>
+
+            <!-- Left paw -->
+            <ellipse cx="38" cy="137" rx="10" ry="7" fill="#fce4ec" stroke="#d4a0b0" stroke-width="1.5"/>
+            <circle cx="35" cy="136" r="2" fill="#ebbfc9"/>
+            <circle cx="39" cy="136" r="2" fill="#ebbfc9"/>
+            <circle cx="37" cy="140" r="2.5" fill="#ebbfc9"/>
+
+            <!-- Right paw -->
+            <ellipse cx="82" cy="137" rx="10" ry="7" fill="#fce4ec" stroke="#d4a0b0" stroke-width="1.5"/>
+            <circle cx="79" cy="136" r="2" fill="#ebbfc9"/>
+            <circle cx="83" cy="136" r="2" fill="#ebbfc9"/>
+            <circle cx="81" cy="140" r="2.5" fill="#ebbfc9"/>
+
+            <!-- Left hand -->
+            <ellipse cx="28" cy="105" rx="10" ry="7" fill="#fce4ec" stroke="#d4a0b0" stroke-width="1.5"/>
+            <circle cx="24" cy="104" r="2" fill="#ebbfc9"/>
+            <circle cx="29" cy="104" r="2" fill="#ebbfc9"/>
+            <circle cx="26" cy="108" r="2.5" fill="#ebbfc9"/>
+
+            <!-- Right hand -->
+            <ellipse cx="92" cy="105" rx="10" ry="7" fill="#fce4ec" stroke="#d4a0b0" stroke-width="1.5"/>
+            <circle cx="89" cy="104" r="2" fill="#ebbfc9"/>
+            <circle cx="93" cy="104" r="2" fill="#ebbfc9"/>
+            <circle cx="91" cy="108" r="2.5" fill="#ebbfc9"/>
+
+            <!-- Left ear (soft rounded) -->
+            <path d="M 28,48 Q 18,26 24,16 Q 30,8 38,18 Q 44,28 40,46 Z" fill="#fce4ec" stroke="#d4a0b0" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Left inner ear -->
+            <path d="M 30,44 Q 23,28 27,20 Q 32,14 36,22 Q 40,30 38,42 Z" fill="#ebbfc9"/>
+
+            <!-- Right ear (soft rounded) -->
+            <path d="M 92,48 Q 102,26 96,16 Q 90,8 82,18 Q 76,28 80,46 Z" fill="#fce4ec" stroke="#d4a0b0" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Right inner ear -->
+            <path d="M 90,44 Q 97,28 93,20 Q 88,14 84,22 Q 80,30 82,42 Z" fill="#ebbfc9"/>
+
+            <!-- Face (round chubby) -->
+            <ellipse cx="60" cy="70" rx="46" ry="42" fill="#fce4ec" stroke="#d4a0b0" stroke-width="2"/>
+
+            <!-- Belly patch -->
+            <ellipse cx="60" cy="116" rx="18" ry="12" fill="#fdf0f3"/>
+
+            <!-- Left eye white -->
+            <ellipse cx="43" cy="62" rx="9" ry="10" fill="#fff" stroke="#d4b0bb" stroke-width="1"/>
+            <!-- Left pupil (will move) -->
+            <circle id="leftPupil" cx="43" cy="62" r="4.5" fill="#5c3a4a"/>
+            <!-- Left eye shine -->
+            <circle id="leftShine" cx="41" cy="59" r="1.8" fill="#fff"/>
+
+            <!-- Right eye white -->
+            <ellipse cx="77" cy="62" rx="9" ry="10" fill="#fff" stroke="#d4b0bb" stroke-width="1"/>
+            <!-- Right pupil (will move) -->
+            <circle id="rightPupil" cx="77" cy="62" r="4.5" fill="#5c3a4a"/>
+            <!-- Right eye shine -->
+            <circle id="rightShine" cx="75" cy="59" r="1.8" fill="#fff"/>
+
+            <!-- Tiny triangle nose -->
+            <path d="M 57,75 L 60,80 L 63,75 Z" fill="#d4a0b0"/>
+
+            <!-- Whiskers left -->
+            <line x1="16" y1="74" x2="33" y2="76" stroke="#dbc0c9" stroke-width="1" stroke-linecap="round"/>
+            <line x1="14" y1="80" x2="32" y2="80" stroke="#dbc0c9" stroke-width="1" stroke-linecap="round"/>
+            <line x1="16" y1="86" x2="33" y2="84" stroke="#dbc0c9" stroke-width="1" stroke-linecap="round"/>
+
+            <!-- Whiskers right -->
+            <line x1="104" y1="74" x2="87" y2="76" stroke="#dbc0c9" stroke-width="1" stroke-linecap="round"/>
+            <line x1="106" y1="80" x2="88" y2="80" stroke="#dbc0c9" stroke-width="1" stroke-linecap="round"/>
+            <line x1="104" y1="86" x2="87" y2="84" stroke="#dbc0c9" stroke-width="1" stroke-linecap="round"/>
+
+            <!-- Blush cheeks -->
+            <ellipse class="cheek" cx="28" cy="80" rx="8" ry="5" fill="#e8b0be" opacity="0.45"/>
+            <ellipse class="cheek" cx="92" cy="80" rx="8" ry="5" fill="#e8b0be" opacity="0.45"/>
+
+            <!-- Mouth (will be updated via JS) -->
+            <path id="mouth" d="" stroke="#d4839b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+    </div>
+
+    <script>
+        const btnYes = document.getElementById('btnYes');
+        const btnNo = document.getElementById('btnNo');
+        const leftPupil = document.getElementById('leftPupil');
+        const rightPupil = document.getElementById('rightPupil');
+        const leftShine = document.getElementById('leftShine');
+        const rightShine = document.getElementById('rightShine');
+        const mouth = document.getElementById('mouth');
+        const cheeks = document.querySelectorAll('.cheek');
+        const character = document.getElementById('character');
+
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let isSuccess = false;
+        let yesScale = 1;
+        const yesScaleStep = 0.12;
+        const yesScaleMax = 2;
+
+        const charSvg = character.querySelector('svg');
+
+        // Eye centers in SVG coords
+        const leftEyeCenter = { x: 43, y: 62 };
+        const rightEyeCenter = { x: 77, y: 62 };
+        const maxPupilMove = 5;
+
+        function movePupils() {
+            const charRect = character.getBoundingClientRect();
+            const svgWidth = charRect.width;
+            const svgHeight = charRect.height;
+
+            // Map mouse position to SVG coordinate space relative to the character
+            const relX = ((mouseX - charRect.left) / svgWidth) * 120;
+            const relY = ((mouseY - charRect.top) / svgHeight) * 150;
+
+            // Move left pupil
+            const lAngle = Math.atan2(relY - leftEyeCenter.y, relX - leftEyeCenter.x);
+            const lDist = Math.min(maxPupilMove, Math.hypot(relX - leftEyeCenter.x, relY - leftEyeCenter.y) * 0.08);
+            const lx = leftEyeCenter.x + Math.cos(lAngle) * lDist;
+            const ly = leftEyeCenter.y + Math.sin(lAngle) * lDist;
+            leftPupil.setAttribute('cx', lx);
+            leftPupil.setAttribute('cy', ly);
+            leftShine.setAttribute('cx', lx - 2);
+            leftShine.setAttribute('cy', ly - 3);
+
+            // Move right pupil
+            const rAngle = Math.atan2(relY - rightEyeCenter.y, relX - rightEyeCenter.x);
+            const rDist = Math.min(maxPupilMove, Math.hypot(relX - rightEyeCenter.x, relY - rightEyeCenter.y) * 0.08);
+            const rx = rightEyeCenter.x + Math.cos(rAngle) * rDist;
+            const ry = rightEyeCenter.y + Math.sin(rAngle) * rDist;
+            rightPupil.setAttribute('cx', rx);
+            rightPupil.setAttribute('cy', ry);
+            rightShine.setAttribute('cx', rx - 2);
+            rightShine.setAttribute('cy', ry - 3);
+        }
+
+        function updateMouth() {
+            if (isSuccess) return; // keep the smile locked
+
+            const yesRect = btnYes.getBoundingClientRect();
+            const yesCenterX = yesRect.left + yesRect.width / 2;
+            const yesCenterY = yesRect.top + yesRect.height / 2;
+
+            const dist = Math.hypot(mouseX - yesCenterX, mouseY - yesCenterY);
+            const maxDist = 300;
+
+            // t: 1 = close to yes (happy), 0 = far from yes (sad)
+            const t = Math.max(0, Math.min(1, 1 - dist / maxDist));
+
+            // Mouth curve: positive = smile (U shape), negative = sad (inverted U)
+            const curve = -8 + t * 16;
+
+            // Mouth path: a simple curve below the nose
+            const mouthY = 86;
+            const mouthLeft = 50;
+            const mouthRight = 70;
+            const controlX = 60;
+            const controlY = mouthY + curve;
+
+            mouth.setAttribute('d', `M ${mouthLeft} ${mouthY} Q ${controlX} ${controlY} ${mouthRight} ${mouthY}`);
+
+            // Cheek blush intensity based on happiness
+            const blushOpacity = 0.2 + t * 0.5;
+            cheeks.forEach(c => c.setAttribute('opacity', blushOpacity));
+
+            // Scale character: bigger when happy (1.0 to 1.3)
+            const scale = 1 + t * 0.3;
+            charSvg.style.transform = `scale(${scale})`;
+        }
+
+        document.addEventListener('mousemove', function (e) {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            movePupils();
+            updateMouth();
+        });
+
+        // Initial state
+        updateMouth();
+
+        // Exploding love icons
+        function spawnLoveBurst() {
+            const icons = ['💕', '💗', '💖', '💘', '💝', '🤍', '🩷'];
+            const count = 35;
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const el = document.createElement('div');
+                    el.className = 'love-burst';
+                    el.textContent = icons[Math.floor(Math.random() * icons.length)];
+                    el.style.fontSize = (18 + Math.random() * 28) + 'px';
+
+                    // Start from center of screen
+                    const startX = window.innerWidth / 2;
+                    const startY = window.innerHeight / 2;
+                    el.style.left = startX + 'px';
+                    el.style.top = startY + 'px';
+
+                    document.body.appendChild(el);
+
+                    // Fly outward in random direction
+                    const angle = (Math.PI * 2 / count) * i + (Math.random() * 0.5);
+                    const distance = 150 + Math.random() * 300;
+                    const endX = startX + Math.cos(angle) * distance;
+                    const endY = startY + Math.sin(angle) * distance;
+
+                    requestAnimationFrame(() => {
+                        el.style.left = endX + 'px';
+                        el.style.top = endY + 'px';
+                        el.classList.add('fly');
+                    });
+
+                    setTimeout(() => el.remove(), 1500);
+                }, i * 50);
+            }
+        }
+
+        // Yes button — show success
+        btnYes.addEventListener('click', function () {
+            isSuccess = true;
+            document.getElementById('askContainer').style.display = 'none';
+            const success = document.getElementById('successContainer');
+            success.classList.add('show');
+
+            // Make character super happy and big, mouth stays locked
+            mouth.setAttribute('d', 'M 47 84 Q 60 100 73 84');
+            cheeks.forEach(c => c.setAttribute('opacity', '0.7'));
+            charSvg.style.transform = 'scale(1.4)';
+
+            // Exploding hearts
+            spawnLoveBurst();
+
+            // Start dancing
+            character.classList.add('dancing');
+        });
+
+        // Check if two rects overlap
+        function rectsOverlap(r1, r2) {
+            return !(r1.right < r2.left || r1.left > r2.right || r1.bottom < r2.top || r1.top > r2.bottom);
+        }
+
+        // No button — runs away on hover/touch, avoids other elements
+        function growYesButton() {
+            yesScale = Math.min(yesScale + yesScaleStep, yesScaleMax);
+            btnYes.style.transform = `scale(${yesScale})`;
+        }
+
+        function moveNoButton() {
+            growYesButton();
+            const padding = 20;
+            const btnW = btnNo.offsetWidth;
+            const btnH = btnNo.offsetHeight;
+            const maxX = window.innerWidth - btnW - padding;
+            const maxY = window.innerHeight - btnH - padding;
+
+            // Get rects of elements to avoid
+            const avoidEls = [btnYes, character, document.getElementById('askContainer')];
+            const avoidRects = avoidEls.map(el => {
+                const r = el.getBoundingClientRect();
+                // Add some margin around each element
+                return {
+                    left: r.left - 10,
+                    top: r.top - 10,
+                    right: r.right + 10,
+                    bottom: r.bottom + 10
+                };
+            });
+
+            let newX, newY, attempts = 0;
+            do {
+                newX = padding + Math.random() * (maxX - padding);
+                newY = padding + Math.random() * (maxY - padding);
+                const btnRect = {
+                    left: newX,
+                    top: newY,
+                    right: newX + btnW,
+                    bottom: newY + btnH
+                };
+                const overlaps = avoidRects.some(r => rectsOverlap(btnRect, r));
+                if (!overlaps) break;
+                attempts++;
+            } while (attempts < 50);
+
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = newX + 'px';
+            btnNo.style.top = newY + 'px';
+            btnNo.style.zIndex = '100';
+        }
+
+        btnNo.addEventListener('mouseenter', moveNoButton);
+        btnNo.addEventListener('touchstart', function (e) {
+            e.preventDefault();
+            moveNoButton();
+        });
+    </script>
+</body>
+</html>
